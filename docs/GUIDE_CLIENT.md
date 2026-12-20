@@ -15,6 +15,7 @@
 | **Pour jouer** | Rien du tout. Lance le jeu, connecte-toi à `pz.6ix7even.cc`. | — |
 | **Pour la vue 3D** | Installer le pack client (Viewpoint + ZombieBuddy). | Facultatif |
 | **Pour les bases mobiles** | Rien : Arcadia est un mod **serveur**, il arrive tout seul. | — |
+| **Pour la voix** | Activer le VOIP dans les options du jeu (voir section 5). | Facultatif |
 
 Les mods **serveur** (Arcadia RV Interiors, Raven Creek, Greenport) se
 téléchargent automatiquement quand tu te connectes la première fois
@@ -259,7 +260,58 @@ Il faut ensuite, à la main :
 
 ---
 
-## 6. Dépannage
+## 6. La voix (VOIP de proximité)
+
+Tu peux parler à tes voisins **en jeu**, et ils ne t'entendront que s'ils
+sont **à portée** : ~100 tuiles (le diamètre d'une ville). Si tu es plus
+loin, ils ne t'entendent pas. C'est voulu, ça donne le côté « survival ».
+
+La voix passe par le **serveur** : elle respecte donc la **whitelist IP**,
+comme le reste du jeu. Aucun compte à créer, aucun logiciel à installer.
+
+### Activer le micro (2 minutes)
+
+1. Lance **Project Zomboid**.
+2. **Options → Audio** :
+   - `Enable VOIP` = **Yes**
+   - `Recording Device` = **ton micro**
+   - `VOIP Mode` = **Push-to-talk** (appuie pour parler, relâche pour
+     te taire). Si tu laisses le micro ouvert en permanence, tes voisins
+     entendront tout, y compris tes bêtises.
+3. **Options → Key Bindings** : lie `Enable voice transmit` à une touche
+   que tu n'utilises pas en jeu (par exemple `V`).
+4. **Menu principal → Mods** : active **Dedicated Server VOIP/Chat Fix
+   [B42]** (`DsVoipFix`) — ce mod est **indispensable** pour la radio et
+   le talkie-walkie, qui ne fonctionnent pas sinon.
+
+### Ce que le mod `DsVoipFix` corrige
+
+Sans lui, un bug de **Build 42** fait perdre au client la position des
+joueurs distants au bout de quelques secondes. Concrètement : **la radio et
+le talkie-walkie ne fonctionnent qu'après avoir croisé le joueur en jeu**.
+
+Avec lui, tu peux parler à quelqu'un sur une radio **sans l'avoir
+rencontré** avant.
+
+Il ne change **pas** la portée de proximité : tu entends toujours
+uniquement les joueurs à ~100 tuiles.
+
+### Si on ne t'entend pas
+
+| Symptôme | Cause probable | Solution |
+|---|---|---|
+| On ne t'entend pas du tout | Micro non sélectionné, ou touche PTT non liée | Vérifie `Recording Device` et `Enable voice transmit` dans Key Bindings |
+| On t'entend mais la portée est nulle | Mod `DsVoipFix` absent côté client | Active-le dans **Menu principal → Mods** |
+| Le micro coupe au milieu | Mode micro ouvert + bruit ambiant | Passe en **Push-to-talk** |
+| La radio ne marche pas | `DsVoipFix` absent **d'un des deux** côtés | Les deux joueurs doivent l'avoir activé |
+| J'entends les autres mais pas moi | Mode `Listen Only` | Repasse en `Push-to-talk` |
+
+> ⚠️ Si tu joues sans micro (clavier seul), rien ne casse : le VOIP est
+> facultatif et se coupe tout seul.
+
+---
+
+## 7. Dépannage
 
 ### Le jeu crash au lancement
 
@@ -306,7 +358,7 @@ Normal : ~1 Go de mods serveur se téléchargent. Laisse tourner.
 
 ---
 
-## 7. Commandes utiles du script universel
+## 8. Commandes utiles du script universel
 
 ```bash
 # installer / vérifier
@@ -330,7 +382,7 @@ bash 6ix7even-pz.sh --pz-dir /mnt/d/Games/ProjectZomboid
 
 ---
 
-## 8. En cas de problème
+## 9. En cas de problème
 
 - Serveur : `pz.6ix7even.cc`
 - Ce guide : [`docs/GUIDE_CLIENT.md`](docs/GUIDE_CLIENT.md)

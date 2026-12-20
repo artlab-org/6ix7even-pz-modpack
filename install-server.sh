@@ -26,8 +26,8 @@ MAX_RAM="4096m"
 DRY_RUN=0
 
 # --- La selection du pack (source : pack.json) -------------------------------
-MODS="ArcadiaRVInterior_B42_MP;ArcadiaRVInterior_B42_Vanilla;RavenCreekB42;GreenportB42"
-WORKSHOP_IDS="3773972040;3484263516;3747595202"
+MODS="ArcadiaRVInterior_B42_MP;ArcadiaRVInterior_B42_Vanilla;RavenCreekB42;GreenportB42;DsVoipFix"
+WORKSHOP_IDS="3773972040;3484263516;3747595202;3783555630"
 MAPS="vehicle_interior_arcadia75;Raven Creek B42;Greenport, KY;Muldraugh, KY"
 
 usage() {
@@ -111,6 +111,16 @@ set_kv "$INI" "WorkshopItems" "$WORKSHOP_IDS"
 set_kv "$INI" "Map" "$MAPS"
 set_kv "$INI" "AntiCheatSpeed" "4"
 set_kv "$INI" "AntiCheatNoClip" "4"
+
+# --- VoIP de proximite (natif PZ) -------------------------------------------
+# VoiceEnable active la voix de proximite ; Voice3D la rend directionnelle.
+# Portee 10 -> 100 tuiles : on entend ses voisins de jeu, pas la ville
+# entiere. Le correctif DsVoipFix (voir MODS) gere la radio/walkie a
+# distance, qui est cassee de facon native en B42 sur serveur dedie.
+set_kv "$INI" "VoiceEnable" "true"
+set_kv "$INI" "VoiceMinDistance" "10.0"
+set_kv "$INI" "VoiceMaxDistance" "100.0"
+set_kv "$INI" "Voice3D" "true"
 
 # --- SandboxVars -------------------------------------------------------------
 step "Configuration Sandbox"

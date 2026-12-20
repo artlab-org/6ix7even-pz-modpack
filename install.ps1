@@ -23,7 +23,8 @@ $SteamAppId = 108600
 # --- Mods client -------------------------------------------------------------
 $ClientMods = @(
     @{ WorkshopId = "3809306528"; ModId = "Viewpoint";     Title = "Project Viewpoint" },
-    @{ WorkshopId = "3619862853"; ModId = "ZombieBuddy";   Title = "ZombieBuddy" }
+    @{ WorkshopId = "3619862853"; ModId = "ZombieBuddy";   Title = "ZombieBuddy" },
+    @{ WorkshopId = "3783555630"; ModId = "DsVoipFix";     Title = "Dedicated Server VOIP/Chat Fix [B42]" }
 )
 $WorkshopIdsCsv = ($ClientMods | ForEach-Object { $_.WorkshopId }) -join ","
 

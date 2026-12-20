@@ -31,6 +31,9 @@ SERVER_HOST="pz.6ix7even.cc"
 # Workshop IDs des mods CLIENT
 WP_VIEWPOINT="3809306528"
 WP_ZOMBIEBUDDY="3619862853"
+# Correctif VoIP B42 dedie : radio/walkie a distance (obligatoire des que le
+# serveur a DsVoipFix, sinon le client perd les positions distantes).
+WP_VOIPFIX="3783555630"
 
 # Nom interne du bloc ecrit dans vconsole.local.vcfg
 MARKER="6ix7even-pz"
@@ -230,7 +233,7 @@ EOF
       {
         printf '\n'
         printf '"%s.pack"		"%s"\n' "$MARKER" "$PACK_VERSION"
-        printf '"%s.subscribed"		"%s,%s"\n' "$MARKER" "$WP_VIEWPOINT" "$WP_ZOMBIEBUDDY"
+        printf '"%s.subscribed"		"%s,%s,%s"\n' "$MARKER" "$WP_VIEWPOINT" "$WP_ZOMBIEBUDDY" "$WP_VOIPFIX"
       } >> "$vf"
     fi
     ok "Abonnements ecrits dans vconsole.local.vcfg"

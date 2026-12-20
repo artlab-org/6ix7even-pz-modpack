@@ -17,7 +17,10 @@
       "role": "server",
       "workshop_id": "3773972040",
       "title": "Arcadia RV Interiors [B42]",
-      "mod_ids": ["ArcadiaRVInterior_B42_MP", "ArcadiaRVInterior_B42_Vanilla"],
+      "mod_ids": [
+        "ArcadiaRVInterior_B42_MP",
+        "ArcadiaRVInterior_B42_Vanilla"
+      ],
       "map_folder": "vehicle_interior_arcadia75",
       "size": 863894691,
       "hcontent_file": "1461042507135655621",
@@ -29,7 +32,9 @@
       "role": "server",
       "workshop_id": "3484263516",
       "title": "Raven Creek B42",
-      "mod_ids": ["RavenCreekB42"],
+      "mod_ids": [
+        "RavenCreekB42"
+      ],
       "map_folder": "Raven Creek B42",
       "size": 120169463,
       "hcontent_file": "4057491633360589734",
@@ -41,7 +46,9 @@
       "role": "server",
       "workshop_id": "3747595202",
       "title": "Greenport, KY (B42)",
-      "mod_ids": ["GreenportB42"],
+      "mod_ids": [
+        "GreenportB42"
+      ],
       "map_folder": "Greenport, KY",
       "size": 37359556,
       "hcontent_file": "3506075198366682830",
@@ -50,16 +57,32 @@
       "note": "Ville fluviale entre Riverside et West Point."
     },
     {
+      "role": "server+client",
+      "workshop_id": "3783555630",
+      "title": "Dedicated Server VOIP/Chat Fix [B42]",
+      "mod_ids": [
+        "DsVoipFix"
+      ],
+      "size_mb": 1.7,
+      "required": true,
+      "why": "Corrige le bug B42 dedie : le client perd les positions des joueurs distants, donc radio/walkie a distance ne fonctionne pas. Sans ce mod, il faut s'etre croises en jeu.",
+      "notes": "Pur Lua, a activer sur le serveur ET sur chaque client. Ne change pas la portee de proximite (~100 tuiles)."
+    },
+    {
       "role": "client",
       "workshop_id": "3809306528",
       "title": "Project Viewpoint",
-      "mod_ids": ["Viewpoint"],
+      "mod_ids": [
+        "Viewpoint"
+      ],
       "map_folder": null,
       "size": 37497759,
       "hcontent_file": "6693978512453391767",
       "time_updated": 1797374124,
       "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3809306528",
-      "requires": ["3619862853"],
+      "requires": [
+        "3619862853"
+      ],
       "launch_option": "-agentlib:zbNative",
       "note": "Vue 1ere/3e personne + shaders. Cote CLIENT uniquement. Necessite ZombieBuddy."
     },
@@ -67,7 +90,9 @@
       "role": "client",
       "workshop_id": "3619862853",
       "title": "ZombieBuddy",
-      "mod_ids": ["ZombieBuddy"],
+      "mod_ids": [
+        "ZombieBuddy"
+      ],
       "map_folder": null,
       "size": 14466055,
       "hcontent_file": "4305125393151977167",
@@ -83,8 +108,8 @@
     "Muldraugh, KY"
   ],
   "server_ini": {
-    "Mods": "ArcadiaRVInterior_B42_MP;ArcadiaRVInterior_B42_Vanilla;RavenCreekB42;GreenportB42",
-    "WorkshopItems": "3773972040;3484263516;3747595202",
+    "Mods": "ArcadiaRVInterior_B42_MP;ArcadiaRVInterior_B42_Vanilla;RavenCreekB42;GreenportB42;DsVoipFix",
+    "WorkshopItems": "3773972040;3484263516;3747595202;3783555630",
     "Map": "vehicle_interior_arcadia75;Raven Creek B42;Greenport, KY;Muldraugh, KY",
     "AntiCheatSpeed": "4",
     "AntiCheatNoClip": "4"
@@ -96,5 +121,42 @@
     "PopulationMultiplier": "0.15",
     "Transmission": "4",
     "Mortality": "7"
+  },
+  "voice": {
+    "enabled": true,
+    "min_distance": 10.0,
+    "max_distance": 100.0,
+    "three_dimensional": true,
+    "note": "VoIP de proximite natif PZ. Portee 100 tuiles (~le diameter d'une map de ville). Le mod DsVoipFix corrige la radio/walkie a distance, pas la portee.",
+    "client_setup": [
+      "Options > Audio > Enable VOIP = Yes",
+      "Options > Audio > Recording Device = ton micro",
+      "Options > Audio > VOIP Mode = Push-to-talk",
+      "Key Bindings > bind 'Enable voice transmit' (touche non utilisee en jeu)"
+    ],
+    "udp_ports_public": [
+      16271,
+      16272,
+      16273,
+      16274,
+      16275,
+      16276,
+      16277,
+      16278,
+      16279,
+      16280
+    ],
+    "udp_ports_internal": [
+      16261,
+      16262,
+      16263,
+      16264,
+      16265,
+      16266,
+      16267,
+      16268,
+      16269,
+      16270
+    ]
   }
 }

@@ -46,6 +46,7 @@ et un manifeste versionné.
 | **Arcadia RV Interiors [B42]** | `3773972040` | `ArcadiaRVInterior_B42_MP`<br>`ArcadiaRVInterior_B42_Vanilla` | Camping-cars et vans transformés en **bases mobiles** : intérieur aménageable, électricité, stockage, collecteur d'eau sur le toit. Supporte nativement Project Viewpoint. |
 | **Raven Creek B42** | `3484263516` | `RavenCreekB42` | Grande métropole urbaine au sud-ouest du Kentucky. |
 | **Greenport, KY (B42)** | `3747595202` | `GreenportB42` | Ville fluviale entre Riverside et West Point : 100+ bâtiments, sous-sols, spawns de véhicules. |
+| **Dedicated Server VOIP/Chat Fix [B42]** | `3783555630` | `DsVoipFix` | Corrige un bug **Build 42** des serveurs dédiés : le client perd la position des joueurs distants, donc **la radio et le talkie-walkie ne marchent qu'après avoir croisé le joueur en jeu**. Pur Lua, à activer serveur **et** client. |
 
 ### Côté client (optionnel mais recommandé)
 
@@ -218,12 +219,41 @@ Pour un serveur dédié, la configuration tient en 5 lignes de `.ini`
 (fichier `Zomboid/Server/<nom>.ini`) :
 
 ```ini
-Mods=ArcadiaRVInterior_B42_MP;ArcadiaRVInterior_B42_Vanilla;RavenCreekB42;GreenportB42
-WorkshopItems=3773972040;3484263516;3747595202
+Mods=ArcadiaRVInterior_B42_MP;ArcadiaRVInterior_B42_Vanilla;RavenCreekB42;GreenportB42;DsVoipFix
+WorkshopItems=3773972040;3484263516;3747595202;3783555630
 Map=vehicle_interior_arcadia75;Raven Creek B42;Greenport, KY;Muldraugh, KY
 AntiCheatSpeed=4
 AntiCheatNoClip=4
+VoiceEnable=true
+VoiceMinDistance=10.0
+VoiceMaxDistance=100.0
+Voice3D=true
 ```
+
+### Voix de proximité
+
+PZ a un **VoIP de proximité natif**, activé par `VoiceEnable=true` :
+
+| Réglage | Valeur | Effet |
+|---|---|---|
+| `VoiceEnable` | `true` | Active la voix |
+| `VoiceMinDistance` | `10.0` | Portée minimale (tuiles) |
+| `VoiceMaxDistance` | `100.0` | **Portée maximale** : on entend ses voisins, pas la ville entière |
+| `Voice3D` | `true` | Voix directionnelle (on entend mieux devant que derrière) |
+
+La voix est **native**, aucun mod serveur supplémentaire n'est nécessaire
+pour la proximité — le mod `DsVoipFix` ne corrige que la **radio et le
+talkie-walkie à distance**, cassés par un bug B42 sur serveur dédié.
+
+**Ports UDP :** B42 attribue **un port par joueur connecté** à partir de
+`16262`. Prévoir `16262` → `16270` pour 16 joueurs, en plus du port
+`16261` (Steam). Chaque port doit être **relayé** depuis l'edge public
+jusqu'au serveur, en UDP.
+
+> ⚠️ La voix passe par le serveur : elle respecte donc la **whitelist IP**
+> comme le reste du jeu. Les mods de VoIP peer-to-peer (type OpenMods /
+> pmol) sortiraient de l'edge et contourneraient la whitelist — à éviter
+> sur une infra filtrée.
 
 ### Script serveur
 
@@ -265,14 +295,25 @@ Il est **idempotent** : le rejouer converge vers la meme configuration.
 ```yaml
 environment:
   MAP_NAMES: "vehicle_interior_arcadia75;Raven Creek B42;Greenport, KY;Muldraugh, KY"
-  MOD_NAMES: "ArcadiaRVInterior_B42_MP;ArcadiaRVInterior_B42_Vanilla;RavenCreekB42;GreenportB42"
-  MOD_WORKSHOP_IDS: "3773972040;3484263516;3747595202"
+  MOD_NAMES: "ArcadiaRVInterior_B42_MP;ArcadiaRVInterior_B42_Vanilla;RavenCreekB42;GreenportB42;DsVoipFix"
+  MOD_WORKSHOP_IDS: "3773972040;3484263516;3747595202;3783555630"
   MAX_RAM: "4096m"
 ```
 
 > Ces variables sont réécrites dans le `.ini` **à chaque démarrage** du
 > conteneur : éditer le `.ini` à la main ne suffit pas, il faut aussi le
 > compose.
+
+Et les ports UDP, un par joueur (B42) :
+
+```yaml
+ports:
+  - "16271:16261/udp"   # Steam / handshake
+  - "16272:16262/udp"   # 1er joueur (Direct Stream + voix)
+  - "16273:16263/udp"   # 2e joueur
+  # ... jusqu'a 16280:16270/udp pour 16 joueurs
+  - "27025:27015/tcp"   # RCON
+```
 
 **RAM.** Le serveur `pz-fresh` tourne sur une machine de 8 Go de RAM au
 total, avec 3 cartes chargées. Mesures réelles :
