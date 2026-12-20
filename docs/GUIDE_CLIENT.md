@@ -293,7 +293,9 @@ PZ.
 
 ### Le serveur n'apparaît pas dans la liste
 
-- Mauvaise adresse ? Utilise `pz.6ix7even.cc` (port Steam par défaut).
+- Mauvaise adresse ? Utilise `pz.6ix7even.cc` — port Steam `16271`.
+  (Le port `16261` est l'interne du serveur : il n'est pas joignable
+  depuis l'extérieur.)
 - **Whitelist IP** : ta connexion a peut-être changé. Contacte
   l'administrateur.
 - Le jeu est-il bien en Build 42 ?
