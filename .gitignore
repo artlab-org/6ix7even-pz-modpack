@@ -1,0 +1,12 @@
+# Fichiers de travail locaux
+*.bak
+*.bak-*
+*.log
+
+# Installateur Windows genere
+$env:TEMP/
+*.exe
+
+# OS
+.DS_Store
+Thumbs.db
